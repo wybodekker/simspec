@@ -44,7 +44,7 @@ try_doubled:
       pk[npk].sign=1;
       if (++npk==MAXPEAKS) {
          fflush(stderr);
-         noise_factor*=2;
+         noise_factor*=1.2;
          if (verbose)
             fprintf(stderr,"%gn ",noise_factor);
          goto try_doubled;
