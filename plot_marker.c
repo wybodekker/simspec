@@ -4,12 +4,10 @@
 void plot_marker(int n)	// plot the n-th marker
 {
    extern float char_height,ymin_ax,ymax_cur;
-   extern int *iy;
    extern label marker[];
 
    float x=itox(marker[n].x),y=marker[n].y,w;
    int sig=marker[n].y>0?1:-1;
-   y*=iy[marker[n].x];
 
    if (!strncmp("bar",marker[n].label,3)) {
       w=y/2;
