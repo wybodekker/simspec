@@ -44,17 +44,24 @@ void list() {
            noise_factor,
            disfac,
            hcount
-          );
+   );
+
+   // formatting needs corrections 
+   // test after changes with 
+   // /gc/cfz/202
+   // /nmr/724/h
+   // /ms/956/1
+
    if (nreg)
       fprintf(out,"----------- region ---------- ");
-   fprintf(out," ------------------- peak --------------------");
+   fprintf(out,"---------------------- peak --------------------");
    if (nwin>1)
       fprintf(out,"  |------------ windows ------------");
    fprintf(out,"\n");
 
    if (nreg)
-      fprintf(out," nr    from      to      area ");
-      fprintf(out," nr point#    size  %6s %10s    delta",xname,altname);
+      fprintf(out,"   nr    from      to      area ");
+      fprintf(out,"   nr point#    size  %6s %7s    delta",xname,altname);
    if (nwin>1)
       fprintf(out,"  | nr id           description");
    fprintf(out,"\n");
@@ -76,8 +83,8 @@ void list() {
          if (fabs(pk[j].y)>peak_level &&			// dont list below threshold
                (pk[j].y*pk[j].sign>0)==(peak_direction>0)	// dont list valleys
             ) {
-            fprintf(out,"%*d %6d %7.0f %7.*f %10.*f %8.*f ",
-                    nreg && k++ ? 33 : 3, j+1,
+            fprintf(out,"%*d %6d %7.0f %8.*f %10.*f %8.*f ",
+                    nreg && k++ ? 33 : 4, j+1,
                     pk[j].i,
                     pk[j].y*1e6/ymax_phy,
                     prec,pk[j].x,

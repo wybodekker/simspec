@@ -17,7 +17,7 @@
 #define FVLONG	"%99[^\n]"
 
 
-#define MAXPEAKS        900
+#define MAXPEAKS        3000
 #define MAX_WIN         500
 #define MAXREGIONS      100
 #define MAXBCOR         100

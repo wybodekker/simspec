@@ -153,7 +153,7 @@ int plot_both=FALSE;    	// dont plot both positive and negative peakmarks
 int plot_stru=1;        	// plot the structural formula
 int portrait=FALSE;		// 1: postscript in portrait, default: landscape
 int prec=2;             	// precision for peak markers
-int prec_alt=2;         	// precision for peak markers in alternate units
+int prec_alt=3;         	// precision for peak markers in alternate units
 int verbose=FALSE;		// if TRUE, be verbose
 int rephased=FALSE;     	// if TRUE, dataset is incompletely phased
 int rescaled=TRUE;      	// if true peak_mark has to be rerun
@@ -496,7 +496,7 @@ int main(int argc, char **argv) {
          bw=4;
          break;
       case MPS: // voor de relatie datapuntnr vs m/e zie archief 5101
-         prec=1;
+         prec=3;
    }
 
    sprintf(text,"%s %s",filename,solvent);
