@@ -49,12 +49,10 @@ void pldraw() {
           xmax_cur, ymax_cur,
           -xl, y_flag ? yl : -yl,
           "","","");
-   if (!y_flag) {
-      plum(0,yl);
-      plformat(.5,.6,"%.4g %s",ymax_cur,yname);
-      plum(0,0);
-      plformat(.5,.6,"%.4g %s",ymin_cur,yname);
-   }
+   plum(0,yl);
+   plformat(.5,.6,"%.4g %s",ymax_cur,yname);
+   plum(0,0);
+   plformat(.5,.6,"%.4g %s",ymin_cur,yname);
    plset(YGRID,FALSE);
    fcolor(Background_color);
    plrectm(0,0,xl,yl);
