@@ -151,7 +151,7 @@ void plevent(float xpointer,float ypointer,int key) {
          pldraw();
          break;
       case 'f':
-         smooth();
+         smooth((int)number);
          break;
       case 'F':			// set percent horizontal shift of structure
          shift_stru=number;
