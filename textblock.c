@@ -8,28 +8,24 @@
 #include </simplot/include/simplot.h>
 #include <stdarg.h>
 void textblock(char *format,...) {
-  static char block[255],*p=block;
-  int dx;
-  va_list ap;
-  va_start(ap,format);
+   static char block[255],*p=block;
+   int dx;
+   va_list ap;
+   va_start(ap,format);
 
-  if (*format=='\0') {
-    dx=va_arg(ap,int);
-    va_end(ap);
-    plformat(.5*dx,-.5,block);
-    *(p=block)=0;
-  } else {
-    vsprintf(p,format,ap);
-    p+=strlen(p);
-    if (p-block>255) {
-      fprintf(stderr,"array bound error in textblock\n");
+   if (*format=='\0') {
+      dx=va_arg(ap,int);
       va_end(ap);
-      exit(1);
-    }
-  }
+      plformat(.5*dx,-.5,block);
+      *(p=block)=0;
+   } else {
+      vsprintf(p,format,ap);
+      p+=strlen(p);
+      if (p-block>255) {
+         fprintf(stderr,"array bound error in textblock\n");
+         va_end(ap);
+         exit(1);
+      }
+   }
 }
-
-
-
-
 // $Id$

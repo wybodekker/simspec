@@ -10,7 +10,7 @@
    would not overlap with other markers. the highest peaks are marked first.
    idel is the (horizontal) width of the marker, in datapoints,
    ydel is the height of the marker in the units of ypeak.
-
+ 
    algorithm used:
       find the tallest untreated peak (peak.f=UNTREATED)
       if no peak with peak.f=UNTREATED is found then return, else
@@ -25,39 +25,45 @@
 #define LABELED 1
 #define PROTECTED 2
 #define BETWEEN(a,b,c) (b>c?(a<b&&a>c):(a<c&&a>b))
-void peak_mark(peak *pk,	/* the peaks */
-	       int npk,		/* number of peaks */
-	       int idel,	/* width of the label in datapoints */
-	       float ydel	/* height of the label in user units */
-	      )
-{ int k,kmax,sigtop=0,itop;
-  float yy,ytop;
-  for (k=0;k<npk;k++) pk[k].f=UNTREATED; /* mark all as UNTREATED */
-  while (1)
-  { for (ytop=k=kmax=0;k<npk;k++)     /* find tallest peak among those that are UNTREATED */
-      if (pk[k].f==UNTREATED)
-      {	yy=pk[k].y*pk[k].sign;
-        if (yy>ytop)
-      	{ ytop=yy;
-      	  sigtop=pk[k].sign;
-	  itop=pk[k].i;
-    	  kmax=k;
-      	}  
-      }
- 
-    if (ytop==0) break;	/* if zero, no peak.f==UNTREATED was found) */
- 
-    /* mark this peak; protect peaks around */
-    pk[kmax].f=LABELED;	
+void peak_mark(peak *pk,	// the peaks
+               int npk,		// number of peaks
+               int idel,	// width of the label in datapoints
+               float ydel	// height of the label in user units
+              ) {
+   int k,kmax,sigtop=0,itop;
+   float yy,ytop;
+   for (k=0;k<npk;k++)
+      pk[k].f=UNTREATED;	// mark all as UNTREATED
+   while (1) {
+      for (ytop=k=kmax=0;k<npk;k++)	// find tallest peak among those that are UNTREATED
+         if (pk[k].f==UNTREATED) {
+            yy=pk[k].y*pk[k].sign;
+            if (yy>ytop) {
+               ytop=yy;
+               sigtop=pk[k].sign;
+               itop=pk[k].i;
+               kmax=k;
+            }
+         }
 
-    for (k=0;k<npk;k++) {
-      if (pk[k].f!=UNTREATED) continue;
-      if (abs(itop-pk[k].i)>idel) continue;
-      if (fabs(ytop-pk[k].y)>ydel) continue;
-      pk[k].f=PROTECTED;
-    }
-  }
-  for (k=0;k<npk;k++) pk[k].f=(pk[k].f==LABELED);
+      if (ytop==0)
+         break;		// if zero, no peak.f==UNTREATED was found)
+
+      // mark this peak; protect peaks around
+      pk[kmax].f=LABELED;
+
+      for (k=0;k<npk;k++) {
+         if (pk[k].f!=UNTREATED)
+            continue;
+         if (abs(itop-pk[k].i)>idel)
+            continue;
+         if (fabs(ytop-pk[k].y)>ydel)
+            continue;
+         pk[k].f=PROTECTED;
+      }
+   }
+   for (k=0;k<npk;k++)
+      pk[k].f=(pk[k].f==LABELED);
 }
 
 

@@ -1,5 +1,6 @@
 float peakfunc(int i)
-{ extern float *y;
-  return y[i];
+{
+   extern float *y;
+   return y[i];
 }
 // $Id$
