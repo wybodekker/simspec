@@ -2,7 +2,7 @@
 #include "color.h"
 void draw_sub(float xmin,float xmax,float xlen) {
    extern float *x,*y,peak_level,yl,xmin_cur,ymin_cur,ymax_cur,char_height,ymin_ax;
-   extern int   alt, colordraw, dotted_flag, long_flag, mult[], multpos[],
+   extern int   alt, colordraw, dotted_flag, long_flag, mult[], multpos[], spectype,
 	nmult, npk, peak_direction, prec, prec_alt, rescaled, sticked, top_flag, win_flag;
    extern	peak	pk[];
    extern	float	av_height;
@@ -70,7 +70,7 @@ void draw_sub(float xmin,float xmax,float xlen) {
             strcat(lbl,long_flag ? xwin[iwin].ident : xwin[iwin].id);
 
       // in X, or if the topmarker goes over ymax_cur, label horizontally
-      if (driver==PS && ytop+plsize(lbl)/plget(YU2M)<ymax_cur) {
+      if (driver!=X && spectype != XRF && ytop+plsize(lbl)/plget(YU2M)<ymax_cur) {
          plset(ANGLE,90);
          dx=.5;
          dwx=.5; // this writes over the peak marker.. should be corrected!!
@@ -95,9 +95,16 @@ void draw_sub(float xmin,float xmax,float xlen) {
       if (win_flag)
          if (iwin>=0) {		// id's are plotted even on unflagged peaks
             color(Id_color);
-            if (driver==PS && top_flag)
-               pltext("           ");
-            plformat(dwx*sign,dwy*sign,long_flag ? xwin[iwin].ident : xwin[iwin].id);
+            //if (driver!=X && top_flag) pltext("           ");
+            if (long_flag) {
+               plformat(dwy*sign,
+                        dwy*(sign-(strchr(xwin[iwin].ident,10) ? .5 : 0)), 
+                        xwin[iwin].ident);
+            } else { 
+               plformat(dwx*sign,
+                        dwy*(sign-(strchr(xwin[iwin].id,10) ? .5 : 0)), 
+                        xwin[iwin].id);
+            }
          }
    }
    av_height/=i1;
