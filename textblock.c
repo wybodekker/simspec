@@ -5,7 +5,7 @@
 // I did't make it dx itself as va_arg doesn't seem to work for
 // floats and doubles
 
-#include </simplot/include/simplot.h>
+#include <simplot.h>
 #include <stdarg.h>
 void textblock(char *format,...) {
    static char block[255],*p=block;
