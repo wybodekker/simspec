@@ -31,9 +31,9 @@ void pldraw() {
       // if ymin=0, we'll need some white space to lift the baseline
       ymin_ax=ymin_cur-(ymin_cur==0 ? (ymax_cur-ymin_cur)/100 : 0);
 
-   if (screen) {
-      plpage();
+   if (screen) plpage();
 
+   if (colordraw) {
       // fill the background
       plset(RECTFILL,TRUE);
       fcolor(Background_color);
