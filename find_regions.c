@@ -7,12 +7,12 @@ void find_regions() {
    extern	peak	pk[];
    extern	region	reg[];
 
-   /* From the top of each peak down, left as well as right, find a
-     chop of y-data of bw datapoints for which the product of slope
-     and standard deviation is less than noise; save the two points
-     in region and calculate from these the other region-data.
-     Continue finding new regions starting with the next peak outside
-     the region just defined. */
+   // From the top of each peak down, left as well as right, find a
+   //chop of y-data of bw datapoints for which the product of slope
+   //and standard deviation is less than noise; save the two points
+   //in region and calculate from these the other region-data.
+   //Continue finding new regions starting with the next peak outside
+   //the region just defined. */
 
    float discriminator;	// sensitivity for end-of-peak detection
    int i,kpeak,k,itop,removed,sig;
@@ -31,9 +31,9 @@ void find_regions() {
       sig=pk[kpeak].sign;	// sign of the peak, 1 or -1
       dtop=chop_range(itop);	// range of y-values in the top
 
-      /* if, already in the top of the peak, range<discriminator, then
-         this is not a real peak; probably the noise_factor was set too
-         low; so remove the peak */
+      // if, already in the top of the peak, range<discriminator, then
+      // this is not a real peak; probably the noise_factor was set too
+      // low; so remove the peak
 
       if (fabs(dtop)<discriminator) {
          for (i=kpeak;i<npk-1;i++)

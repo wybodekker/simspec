@@ -1,26 +1,26 @@
 #include "SimSpec.h"
-/* __________ peak_mark __________
-   peak_mark marks peaktops to be marked with a number / text
-   peaks are described by their position pk[k].i on the horizontal
-   scale and their height pk[k].y is the peaknumber, npk is the number of
-   peaks. pk[k].i might contain the datapoint number of the k-th peak in an
-   equidistant dataset.
-   The peaks must be sorted on their position pk[k].i  on the datapoint scale.
-   A peak is flagged to be marked by setting the flag fpeak to FALSE if the marker
-   would not overlap with other markers. the highest peaks are marked first.
-   idel is the (horizontal) width of the marker, in datapoints,
-   ydel is the height of the marker in the units of ypeak.
+// __________ peak_mark __________
+// peak_mark marks peaktops to be marked with a number / text
+// peaks are described by their position pk[k].i on the horizontal
+// scale and their height pk[k].y is the peaknumber, npk is the number of
+// peaks. pk[k].i might contain the datapoint number of the k-th peak in an
+// equidistant dataset.
+// The peaks must be sorted on their position pk[k].i  on the datapoint scale.
+// A peak is flagged to be marked by setting the flag fpeak to FALSE if the marker
+// would not overlap with other markers. the highest peaks are marked first.
+// idel is the (horizontal) width of the marker, in datapoints,
+// ydel is the height of the marker in the units of ypeak.
  
-   algorithm used:
-      find the tallest untreated peak (peak.f=UNTREATED)
-      if no peak with peak.f=UNTREATED is found then return, else
-      mark peak by making peak.f=LABELED
-      protect all peaks pk around this peak for which
-             peak.i-idel < pk[k].i < peak.i+idel    and
-             peak.y-ydel < pk[k].y < peak.y+ydel
-	     by setting pk.f=PROTECTED
-      repeat algorithm
-*/
+// algorithm used:
+//    find the tallest untreated peak (peak.f=UNTREATED)
+//    if no peak with peak.f=UNTREATED is found then return, else
+//    mark peak by making peak.f=LABELED
+//    protect all peaks pk around this peak for which
+//           peak.i-idel < pk[k].i < peak.i+idel    and
+//           peak.y-ydel < pk[k].y < peak.y+ydel
+//    by setting pk.f=PROTECTED
+//    repeat algorithm
+
 #define UNTREATED 0
 #define LABELED 1
 #define PROTECTED 2

@@ -100,15 +100,15 @@ void draw_part(float xmin,float xmax,float xlen,float offset) {
          i2=reg[i].ihi;
 
          if (i1<imin||i2>imax)
-            continue; /* should not be needed because of clipping*/
-         /* and even though we have repaired that, it is needed because
-            somehow extreme clippings give problems in PostScript?
-            When I had that problem I did a continue in this for-loop
+            continue; // should not be needed because of clipping
+         // and even though we have repaired that, it is needed because
+         // somehow extreme clippings give problems in PostScript?
+         // When I had that problem I did a continue in this for-loop
 
-            if i1<imin||i2>imax 
+         // if i1<imin||i2>imax 
 
-            So to restore the problem try to plot ALL regions of 664/h
-            while expanding 6.5 to 4.5 ppm */
+         // So to restore the problem try to plot ALL regions of 664/h
+         // while expanding 6.5 to 4.5 ppm
          xlo=reg[i].xlo;
          xhi=reg[i].xhi;
          xcen=(xlo+xhi)/2;
@@ -123,12 +123,12 @@ void draw_part(float xmin,float xmax,float xlen,float offset) {
          plformat(0,1,"%.*g",
                   area_dec,area_full?reg[i].area*farea:reg[i].acor*farea);
 
-         /* corrected areas are calculated relative to the total area;
-            thus after setting the display to show corrected areas the
-            sum of the displayed areas is'nt hcount anymore; it
-            should'nt be either, because we normally only want to see
-            the corrected area of small peaks on the sides of larger
-            ones */
+         // corrected areas are calculated relative to the total area;
+         // thus after setting the display to show corrected areas the
+         // sum of the displayed areas is'nt hcount anymore; it
+         // should'nt be either, because we normally only want to see
+         // the corrected area of small peaks on the sides of larger
+         // ones
 
          if (hatch) { // hatch regions
             for (j=reg[i].ilo; j<reg[i].ihi; j++) {
@@ -151,22 +151,22 @@ void draw_part(float xmin,float xmax,float xlen,float offset) {
 
    color(Peaktop_color);
 
-   /* for peak_mark, we need the width of the topmarker in datapoints
-      and the height in user units. 
-      For X we will plot topmarkers horizontally, for PS vertically.
-      We also simplify by putting the number of digits of all topmarkers to 4.
-      In X: width=plsize("9999") millimeters
-            total width is xlen millimeters
-     there are imax-imin datapoints in xlen, thus (imax-imin)/xlen points/mm
-     Therefore:
-       idel=plsize("9999")*(imax-imin)/xlen datapoints.
-       ydel=char_height/plget(YU2M) user units (of course)
-      In PS: width=char_height millimeters, so here
-               idel=char_height*(imax-imin)/xlen datapoints.
-      the height is plsize("9999") millimeters, so 
-        ydel=plsize("9999")/plget(YU2M) user units
+   // for peak_mark, we need the width of the topmarker in datapoints
+   // and the height in user units. 
+   // For X we will plot topmarkers horizontally, for PS vertically.
+   // We also simplify by putting the number of digits of all topmarkers to 4.
+   // In X: width=plsize("9999") millimeters
+   //       total width is xlen millimeters
+   //there are imax-imin datapoints in xlen, thus (imax-imin)/xlen points/mm
+   //Therefore:
+   //  idel=plsize("9999")*(imax-imin)/xlen datapoints.
+   //  ydel=char_height/plget(YU2M) user units (of course)
+   // In PS: width=char_height millimeters, so here
+   //          idel=char_height*(imax-imin)/xlen datapoints.
+   // the height is plsize("9999") millimeters, so 
+   //   ydel=plsize("9999")/plget(YU2M) user units
     
-   */
+
    dx=plsize("9999");
    if (rescaled) {
       find_peaks();

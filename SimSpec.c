@@ -1,13 +1,13 @@
 #include "SimSpec.h"
-/* __________ spec __________
-   plot nmr/xrd/gc/ce/xrf/ms spectra
-   no fft: start with transformed data
-   nog oplossen:
-   0-expansie annuleren
-   als door rounding 0-expansie, omliggende roundings gebruiken
-   regiongrenzen reiken soms niet tot spectrum
-   na verandering noise_factor andere peakmarking pas na expansie e.d. te zien
-*/
+// __________ spec __________
+// plot nmr/xrd/gc/ce/xrf/ms spectra
+// no fft: start with transformed data
+// nog oplossen:
+// 0-expansie annuleren
+// als door rounding 0-expansie, omliggende roundings gebruiken
+// regiongrenzen reiken soms niet tot spectrum
+// na verandering noise_factor andere peakmarking pas na expansie e.d. te zien
+
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
@@ -485,9 +485,9 @@ int main(int argc, char **argv) {
             fprintf(stderr,"Too many datapoints in MS spectrum. Update MAXPEAKS\n");
             exit(1);
          }
-         npk=np; /* data contains only non-zero's;
-                                                                  every non-zero will be made a peaktop
-                                                                  better change that later */
+         npk=np; // data contains only non-zero's;
+                 // every non-zero will be made a peaktop
+                 // better change that laterD */
          np=(int)lastx+10;
          firstx=0;
          lastx=np;
@@ -552,15 +552,14 @@ int main(int argc, char **argv) {
 
    // check IR datarange: must be between 0 and 1
 
-   /* however, this may become a problem if there are regions where
-      there is no light at all, which are therefore very noisy. The
-      negative noise peaks would then also be lifted above 0. See,
-      for example ser685/1.  So for the moment, let's trust the
-      spectrometer.
+   // however, this may become a problem if there are regions where
+   // there is no light at all, which are therefore very noisy. The
+   // negative noise peaks would then also be lifted above 0. See,
+   // for example ser685/1.  So for the moment, let's trust the
+   // spectrometer.
 
-      transmittancies >1 can manually be corrected by adjusting yfac in 
-      the par-file
-   */
+   // transmittancies >1 can manually be corrected by adjusting yfac in 
+   // the par-file
 
    // spike detection - for now only in real GC data - and very inefficient:
    if (spectype==GC)
@@ -586,8 +585,8 @@ int main(int argc, char **argv) {
       fread(iy,sizeof(int),np,in);
       for (i=0;i<np;i++)
          iorg[i]=((float)iy[i])*yfac+yoff;
-      if (spectype==IR) { /* idata used to subtract air; so check range and
-                                                      convert to absorbance */
+      if (spectype==IR) { // idata used to subtract air; so check range and
+                          //  to absorbance
          for (i=j=0;i<np;i++)
             if (iy[i]<j)
                j=iy[i];
@@ -609,28 +608,28 @@ int main(int argc, char **argv) {
    if (sm_range)
       plsmooth(y,np,sm_range);
 
-   /* x-axis referencing
-      for ms spectra, the i-to-x conversion is calcd from the input x-data.
-      For other spectra 4 types of referencing may be applied, depending on
-      what the par file says:
-      1) The par file has an opol entry (orthogonal polynomial). This means that 
-         kref and itox_coef have already been set by scanpar.
-         The orthogonal coefficients will have to be calculated using the xyplot 
-         utility, with datapointnrs on the x-axis and final x-units on the y-axis
-         (for the itox-coef values) and vice versa (for the xtoi_coef values).
-      2) The par file gives firstx and lastx. The x-axis will show the first datapoint 
-         at x=firstx and the last datapoint at x=lastx.
-      3) The par file contains ref, followed by the number of reference points nref
-         In this case the next nref lines in the par file will contain 3 x-values each.
-         The x-axis will be scaled nref times: at the nth time the maximum peak will be
-         searched between the second and third x-value using the scaling calculated the
-         (n-1)th time and the scaling is corrected using a n-1 degree polynomial.
-         The initial scaling wil be represented by the datapoint number, so the 
-         second and third x-values on the first line will be datapoint numbers between
-         which the maximum is to be searched.
-      1) No referencing. The par file contains neither firstx/lastx nor ref
-         The x-axis shows the datapoint numbers.
-    */
+   // x-axis referencing
+   // for ms spectra, the i-to-x conversion is calcd from the input x-data.
+   // For other spectra 4 types of referencing may be applied, depending on
+   // what the par file says:
+   // 1) The par file has an opol entry (orthogonal polynomial). This means that 
+   //    kref and itox_coef have already been set by scanpar.
+   //    The orthogonal coefficients will have to be calculated using the xyplot 
+   //    utility, with datapointnrs on the x-axis and final x-units on the y-axis
+   //    (for the itox-coef values) and vice versa (for the xtoi_coef values).
+   // 2) The par file gives firstx and lastx. The x-axis will show the first datapoint 
+   //    at x=firstx and the last datapoint at x=lastx.
+   // 3) The par file contains ref, followed by the number of reference points nref
+   //    In this case the next nref lines in the par file will contain 3 x-values each.
+   //    The x-axis will be scaled nref times: at the nth time the maximum peak will be
+   //    searched between the second and third x-value using the scaling calculated the
+   //    (n-1)th time and the scaling is corrected using a n-1 degree polynomial.
+   //    The initial scaling wil be represented by the datapoint number, so the 
+   //    second and third x-values on the first line will be datapoint numbers between
+   //    which the maximum is to be searched.
+   // 1) No referencing. The par file contains neither firstx/lastx nor ref
+   //    The x-axis shows the datapoint numbers.
+   ///
 
    // mass profile spectrum: use x-values just read:
    if (spectype==MPS) {
@@ -647,8 +646,8 @@ int main(int argc, char **argv) {
          xtoi_coef[1][i]=P_polb[i];
          xtoi_coef[2][i]=P_polc[i];
       }
-   } else if (!kref) { /* default x-axis scaling is datapoints 0-np, unless
-                                                     orthogonal polynomials have been read from par: */
+   } else if (!kref) { // default x-axis scaling is datapoints 0-np, unless
+                       // orthogonal polynomials have been read from par:
       xref[0]=0;
       xref[1]=np;
       polf(xref,xref,2,itox_coef);

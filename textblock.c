@@ -1,10 +1,10 @@
-/* textblock: accumulate formatted data
-   plot if format is empty
-   in the latter case, the second parameter is 1, 0 or -1 and 
-   is a multiplier for dx=.5 of plformat
-   I did't make it dx itself as va_arg doesn't seem to work for
-   floats and doubles
-   */
+// textblock: accumulate formatted data
+// plot if format is empty
+// in the latter case, the second parameter is 1, 0 or -1 and 
+// is a multiplier for dx=.5 of plformat
+// I did't make it dx itself as va_arg doesn't seem to work for
+// floats and doubles
+
 #include </simplot/include/simplot.h>
 #include <stdarg.h>
 void textblock(char *format,...) {

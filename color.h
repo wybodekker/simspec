@@ -1,4 +1,4 @@
-/* colors */
+// colors 
 #ifdef PRIMARY
 
 #define	color plcolor

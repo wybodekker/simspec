@@ -1,11 +1,11 @@
-/* __________ peak_init __________
-   initializes peak: the function p(iCur) will be searched for peaks between 
-   p(ifirst) and p(lst). 
-   rnoise is the discrimination threshold for peak detection. 
-   ifact is the factor (normally +1 or -1) by which the data are 
-   multiplied temporarily befor being used. if ifact=-1, valleys will 
-   be returned instead of tops
-*/
+// __________ peak_init __________
+// initializes peak: the function p(iCur) will be searched for peaks between 
+// p(ifirst) and p(lst). 
+// rnoise is the discrimination threshold for peak detection. 
+// ifact is the factor (normally +1 or -1) by which the data are 
+// multiplied temporarily befor being used. if ifact=-1, valleys will 
+// be returned instead of tops
+
 int iCur,iLast,iFac;
 float Thresh;
 void peak_init(int ifirst,int lst,float rnoise,int ifact) {

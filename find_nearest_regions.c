@@ -1,9 +1,9 @@
 #include "SimSpec.h"
 void find_nearest_regions(float x)
-/* find indices of the region just under x (ireg_lo),
-                              around x (ireg_cur) and
-                              just above x (ireg_hi)
-*/
+// find indices of the region just under x (ireg_lo),
+//                            around x (ireg_cur) and
+//                            just above x (ireg_hi)
+
 { extern region reg[];	// array of regions (increasing x's!)
    extern int nreg;	// ireg_hi of regions
    extern int ireg_lo;	// index of nearest region under x
