@@ -148,6 +148,7 @@ void	create_menu(void);
 void	delete_current_region(float x);
 void	delete_region(int n);
 void	draw_part(float xmin,float xmax,float xlen,float offset);
+void	draw_sub(float xmin,float xmax,float xlen);
 void	ev_area(float xpointer,float ypointer,int key);
 void	ev_bcor(float xpointer,float ypointer,int key);
 void	ev_bezier(float xpointer,float ypointer,int key);
