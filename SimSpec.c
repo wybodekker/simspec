@@ -24,6 +24,7 @@ float   ms_weight;              // molweight for mass spectra
 
 char    formstring[80];
 float   shift_stru=0;           // percent shift of x of structure: 0=left 100=right
+float   shift_stru_com=-1;       // same, command line value
 
 FILE *in;
 FILE *out;
@@ -279,6 +280,9 @@ int main(int argc, char **argv) {
                break;
             case 'r':
                disfac=nextfloat(1e-4,1e4);
+               break;
+            case 'S':
+               shift_stru_com=nextint(0,100);
                break;
             case 's':
                read_status=FALSE;
@@ -793,6 +797,7 @@ int main(int argc, char **argv) {
    xmax_cur=xmax_old=xcom_max==HUGE ? xmax_sav : xcom_max;
    ymin_cur=ymin_old=ycom_min==HUGE ? ymin_sav : ycom_min;
    ymax_cur=ymax_old=ycom_min==HUGE ? ymax_sav : ycom_max;
+   if (shift_stru_com>0) shift_stru=shift_stru_com; // command line overrules
    expand(xmin_cur,ymin_cur,xmax_cur,ymax_cur);
 
    correct_base();
