@@ -4,6 +4,7 @@ void usage(char *message) {
            "options:\n"
            "-b no button bar\n"
            "-c have color printer\n"
+           "-C # character size (default=3)\n"
            "-d differentiate\n"
            "-D dotted datapoints\n"
            "-E # # # # set xmin, ymin, xmax, ymax\n"
