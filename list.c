@@ -46,14 +46,14 @@ void list() {
            hcount
           );
    if (nreg)
-      fprintf(out,"---------- region --------- ");
+      fprintf(out,"----------- region ---------- ");
    fprintf(out," ------------------- peak --------------------");
    if (nwin>1)
       fprintf(out,"  |------------ windows ------------");
    fprintf(out,"\n");
 
    if (nreg)
-      fprintf(out," nr    from      to    area ");
+      fprintf(out," nr    from      to      area ");
       fprintf(out," nr point#    size  %6s %10s    delta",xname,altname);
    if (nwin>1)
       fprintf(out,"  | nr id           description");
@@ -62,11 +62,11 @@ void list() {
    for (i=0;i<(nreg ? nreg : 1);i++) {
       if (nreg) {
          ar=farea*reg[i].area;
-         fprintf(out,"%3d %7.*f %7.*f %7.*f ",
+         fprintf(out,"%3d %7.*f %7.*f %9.*f ",
                  i+1,
                  prec,reg[i].xlo,
                  prec,reg[i].xhi,
-                 adec,ar
+                 adec+2,ar
                 );
       }
       for (k=j=0;j<npk;j++) {
@@ -77,7 +77,7 @@ void list() {
                (pk[j].y*pk[j].sign>0)==(peak_direction>0)	// dont list valleys
             ) {
             fprintf(out,"%*d %6d %7.0f %7.*f %10.*f %8.*f ",
-                    nreg && k++ ? 31 : 3, j+1,
+                    nreg && k++ ? 33 : 3, j+1,
                     pk[j].i,
                     pk[j].y*1e6/ymax_phy,
                     prec,pk[j].x,
