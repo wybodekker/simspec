@@ -73,7 +73,7 @@ typedef struct {
 #define	MPS	9	// Mass Profile Spectrum 
 #define DSC	10	// Differential Scanning Calorimetry curve 
 #define TGA	11	// ThermoGravimetric Analysis Curve 
-#define MAKEREGIONS	(spectype==NMR||spectype==GC||spectype==CE||spectype==TGA)
+//#define MAKEREGIONS	(spectype==NMR||spectype==GC||spectype==CE||spectype==TGA)
 
 #ifndef MAX
 #define MAX(a,b)  ((a>b) ? a : b)

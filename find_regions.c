@@ -18,8 +18,8 @@ void find_regions() {
    int i,kpeak,k,itop,removed,sig;
    float dtop,d;
 
-   if (!MAKEREGIONS)
-      return;
+//   if (!MAKEREGIONS)
+//      return;
    discriminator=noise*disfac/10;
    // die 10 heb ik erin geschoven omdat R niet goed werkte bij /gc/889/1
    // maar nu moet R wel heel klein gezet worden: 0.1

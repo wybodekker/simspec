@@ -8,7 +8,7 @@ void sel_display(Panel_item item, Event *event) {
 
    top_flag=     (i&(1<<j))>>j++;
    mark_flag=    (i&(1<<j))>>j++;
-   if (MAKEREGIONS)
+//   if (MAKEREGIONS)
       region_flag=  (i&(1<<j))>>j++;
    win_flag=     (i&(1<<j))>>j++;
    long_flag=    (i&(1<<j))>>j++;
@@ -191,7 +191,7 @@ void init_X() {
                    PANEL_NOTIFY_PROC,show_help,
                    NULL);
 
-      if (MAKEREGIONS)
+//      if (MAKEREGIONS)
          xv_create(P_panel,PANEL_TOGGLE,
                    PANEL_CHOICE_STRINGS,   "Top","Mark","Reg","Win", "LongId", "Y-axis", "Dotted", "Grid", NULL,
                    PANEL_NOTIFY_PROC,      sel_display,
@@ -204,19 +204,19 @@ void init_X() {
                    dotted_flag*64+
                    grid_flag*128,
                    NULL);
-      else
-         xv_create(P_panel,PANEL_TOGGLE,
-                   PANEL_CHOICE_STRINGS,   "Top","Mark","Win","LongId","Y-axis", "Dotted", "Grid", NULL,
-                   PANEL_NOTIFY_PROC,      sel_display,
-                   PANEL_VALUE,    top_flag+
-                   mark_flag*2+
-                   win_flag*8+
-                   long_flag*16+
-                   y_flag*32+
-                   dotted_flag*64+
-                   grid_flag*128,
-                   NULL);
-
+//      else
+//         xv_create(P_panel,PANEL_TOGGLE,
+//                   PANEL_CHOICE_STRINGS,   "Top","Mark","Win","LongId","Y-axis", "Dotted", "Grid", NULL,
+//                   PANEL_NOTIFY_PROC,      sel_display,
+//                   PANEL_VALUE,    top_flag+
+//                   mark_flag*2+
+//                   win_flag*8+
+//                   long_flag*16+
+//                   y_flag*32+
+//                   dotted_flag*64+
+//                   grid_flag*128,
+//                   NULL);
+//
       area_button=
          xv_create(P_panel,PANEL_BUTTON,
                    PANEL_LABEL_STRING,"Corr",
