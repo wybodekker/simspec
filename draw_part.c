@@ -82,7 +82,7 @@ void draw_part(float xmin,float xmax,float xlen,float offset) {
       color(Marker_color);
       for (i=0;i<nmark;i++) {
          i1=marker[i].x;
-         if (i1>imin && i1<imax)
+         if (between(i1,imin,imax))
             plot_marker(i);
       }
       plset(HEIGHT,char_height);

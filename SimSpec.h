@@ -134,6 +134,7 @@ typedef struct {
 } base_point;
 
 void	bell(int key);
+int	between(float x,float x1,float x2);
 void	bezier_correct(int fac);
 void	check_phase(void);
 float	chop_mean(int i);

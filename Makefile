@@ -22,4 +22,3 @@ clean:		;		rm -f *.o *~ *.bak core libSimSpec.a SimSpec
 install:	SimSpec;	strip $(PROG); mv -f $(PROG) $(HOME)/bin/$(PROG)
 depend:
 	makedepend -m -I./include *.c 2>&1 | grep -v simplot.h
-

@@ -25,10 +25,7 @@ void ev_bcor(float xpointer, float ypointer, int key) {
          plhairs(xpointer,ypointer,FALSE,FALSE);
          i2=bcor[nbcor].i=xtoi(xpointer);
          i1=bcor[nbcor-1].i;
-         if (i2<=i1)
-            break;	// correction points must increase
-         if (i2>=np)
-            break;	// and be in range
+         if (!between(i2,i1,np)) break; // correction points must increase and be in range
          for (bcor[nbcor].y=0,i=i2-bw; i<=i2+bw;i++) {
             if (verbose)
                fprintf(stderr,"%g\t",y[i]);

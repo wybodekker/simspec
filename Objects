@@ -1,5 +1,6 @@
 OBJ = \
 bell.o \
+between.o \
 bezier_correct.o \
 check_phase.o \
 chop_mean.o \
