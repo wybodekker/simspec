@@ -26,9 +26,8 @@ void ev_editing(float xpointer, float ypointer, int key) {
                break;
             iwin=i;
          }
-         plmess("x=%g y=%g y(x)=%g i=%d d=%.4g %s=%g %s %s=%s avheight=%g",
+         plmess("x=%g y=%g y(x)=%g i=%d d=%g%s %s=%s avheight=%g",
                 xpointer,ypointer,y[xtoi(xpointer)],xtoi(xpointer),
-                xpointer-start,xname,
                 xtoa(xpointer)-xtoa(start),altname,
                 xwin[iwin].id,xwin[iwin].ident,
                 av_height
