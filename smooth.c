@@ -1,9 +1,9 @@
 #include "SimSpec.h"
-void smooth(void) {
+void smooth(int range) {
    int i;
    extern int np,sm_range,nbcor,interactive,bezier;
-   extern float *y,*rorg,number;
-   sm_range=(int)number;
+   extern float *y,*rorg;
+   sm_range=range;
    if (sm_range)
       if (sm_range<5 || !(sm_range%2)) {
          plmess("Smoothing range must be odd and >=5");

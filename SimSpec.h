@@ -204,7 +204,7 @@ void	scanpar(FILE *par);
 void	sel_display(Panel_item item, Event *event);
 void	setref(int i, float x1, float x2);
 void	show_help(void);
-void	smooth(void);
+void	smooth(int range);
 void	split_region(float x);
 void	textblock(char *format,...);
 void	toggle_yunits(void);
