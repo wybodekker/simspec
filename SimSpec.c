@@ -354,7 +354,7 @@ int main(int argc, char **argv) {
                   fprintf(stderr,"can't handle more than 10 multipliers\n");
                   exit(1);
                }
-               multpos[nmult]=nextint(0);
+               multpos[nmult]=nextfloat(0)*1000;
                mult[nmult]=nextint(0);
                nmult++;
                break;
@@ -701,12 +701,12 @@ int main(int argc, char **argv) {
    xmin_sav=xmin_phy=itox(0);
    xmax_sav=xmax_phy=itox(np);
 
-   for (i=0;i<nmult;i++) {
-      multpos[i]=xtoi(multpos[i]);
-   }
-
    if (spectype==IR)
       ymin_sav=0;
+
+   for (i=0;i<nmult;i++) {
+      multpos[i]=xtoi(multpos[i]*.001);
+   }
 
    // read status file
 
