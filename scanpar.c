@@ -8,7 +8,7 @@ void scanpar(FILE *par)	// get title, firstx, lastx, date, time etc.
    extern char ionmode[];
    extern char contab[];	// filename of the connection table
    extern char instrument[];	// e.g. "Bruker ARX400"
-   extern char sample[];
+   extern char solvent[];
    extern char xname[50];
    extern char yname[];
    extern char column[];
@@ -130,8 +130,8 @@ void scanpar(FILE *par)	// get title, firstx, lastx, date, time etc.
                                                                                     if (!strcmp(word,"irrad"))
                                                                                        sscanf(line,"%g%g",&irrad,&irrad_db);
                                                                                     else
-                                                                                       if (!strcmp(word,"sample"))
-                                                                                          strcpy(sample,line);
+                                                                                       if (!strcmp(word,"solvent"))
+                                                                                          strcpy(solvent,line);
       if (!strcmp(word,"date"))
          strcpy(dat,line);
       else

@@ -12,7 +12,7 @@ void pldraw() {
       rate,ymin_ax,hcount,farea,gb,lb,peak_level,phase[],
       disfac,noise_factor;
    extern char
-      rettime[],eluent[],column[],program[],dat[],datatype[],ionmode[],instrument[],sample[],
+      rettime[],eluent[],column[],program[],dat[],datatype[],ionmode[],instrument[],solvent[],
       title[],xname[],yname[],altname[],*filename,contab[],*topleft;
    extern int
       alt,split,nbcor,bezier,rescaled,grid_flag,sm_range,region_flag,nstruct,
@@ -96,8 +96,8 @@ void pldraw() {
 
       plum(0,-2.5*h);
       textblock("File: %s ",filename);
-      if (*sample)
-         textblock("%s ",sample);
+      if (*solvent)
+         textblock("in %s ",solvent);
       if (mass)
          textblock("sample weight %g mg",mass);
       if (*rettime)
