@@ -1,6 +1,8 @@
 #include "SimSpec.h"
 void list() {
    extern	char	*filename;
+   extern	char	xname[];
+   extern	char	altname[];
    extern	char	listing[];
    extern	float	farea;
    extern	float	hcount;
@@ -8,24 +10,22 @@ void list() {
    extern	float	peak_level;
    extern	int	peak_direction;
    extern	float	ymax_phy;
-   extern	float	xmax_phy;
    extern	float	disfac;
    extern	int	npk;
    extern	int	nreg;
    extern	int	nwin;
+   extern	int	prec;
+   extern	int	prec_alt;
    extern	region	reg[];
    extern	FILE	*out;
    extern	peak	pk[];
    extern 	xwindow xwin[];
 
-   int i,j,k,flag;
+   int i,j,k;
    char *c,id[VLONG];
    float ar;
-   int xdec=3-log10(xmax_phy); 	// decimals for x-values
    int adec=3-log10(hcount); 	// decimals for area-values
 
-   if (xdec<0)
-      xdec=0;
    if (adec<0)
       adec=0;
 
@@ -47,14 +47,14 @@ void list() {
           );
    if (nreg)
       fprintf(out,"-------- region -------- ");
-   fprintf(out," -------- peak ----------");
+   fprintf(out," ----------------- peak -------------------");
    if (nwin>1)
       fprintf(out,"  |------------ windows ------------");
    fprintf(out,"\n");
 
    if (nreg)
       fprintf(out," nr   from     to   area ");
-   fprintf(out," nr     at point#    size");
+   fprintf(out," nr point#    size %6s %8s    delta",xname,altname);
    if (nwin>1)
       fprintf(out,"  | nr id           description");
    fprintf(out,"\n");
@@ -64,30 +64,26 @@ void list() {
          ar=farea*reg[i].area;
          fprintf(out,"%3d %6.*f %6.*f %6.*f ",
                  i+1,
-                 xdec,reg[i].xlo,
-                 xdec,reg[i].xhi,
+                 prec,reg[i].xlo,
+                 prec,reg[i].xhi,
                  adec,ar
                 );
       }
-      for (flag=' ',k=j=0;j<npk;j++) {
+      for (k=j=0;j<npk;j++) {
          if (nreg) {
-            if (pk[j].x<reg[i].xlo)
-               continue;
-            if (pk[j].x>reg[i].xhi)
-               break;
+            if (! between(pk[j].x,reg[i].xlo,reg[i].xhi)) continue;
          }
          if (fabs(pk[j].y)>peak_level &&			// dont list below threshold
                (pk[j].y*pk[j].sign>0)==(peak_direction>0)	// dont list valleys
             ) {
-            fprintf(out,"%*d %6.*f %6d %7.*f%c",
+            fprintf(out,"%*d %6d %7.0f %6.*f %8.*f %8.*f ",
                     nreg && k++ ? 28 : 3, j+1,
-                    xdec,pk[j].x,
                     pk[j].i,
-                    xdec,pk[j].y*1e6/ymax_phy,
-                    flag
+                    pk[j].y*1e6/ymax_phy,
+                    prec,pk[j].x,
+                    prec_alt,xtoa(pk[j].x),
+                    prec_alt,j==0 ? 0. : fabs(xtoa(pk[j].x)-xtoa(pk[j-1].x))
                    );
-            if (nreg)
-               flag='^';
          }
          if (nwin>1) {
             strcpy(id,xwin[pk[j].iwin].id);
