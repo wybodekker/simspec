@@ -29,8 +29,8 @@ void usage(char *message) {
            "-v be verbose\n"
            "-w dont read windows\n"
            "-W windows on\n"
-           "-x # # starting at # multiply y with #\n"
-           "-X # x-axis length in mm\n"
+           "-X # # starting at # multiply y with #\n"
+           "-x # x-axis length in mm\n"
            "-y # y-axis length in mm\n"
            "-Y plot Y-axis\n"
            ,message

@@ -350,9 +350,6 @@ int main(int argc, char **argv) {
                                             win_set=region_set=mark_set=top_set=TRUE;
                break;
             case 'X':
-               xl=nextfloat(10);
-               break;
-            case 'x':
                if (nmult==10) {
                   fprintf(stderr,"can't handle more than 10 multipliers\n");
                   exit(1);
@@ -360,6 +357,9 @@ int main(int argc, char **argv) {
                multpos[nmult]=nextint(0);
                mult[nmult]=nextint(0);
                nmult++;
+               break;
+            case 'x':
+               xl=nextfloat(10);
                break;
             case 'y':
                yset=nextint(10);
