@@ -62,7 +62,7 @@ char program[MEDIUM];   	// temperature program like 70(4)-5>250(10) which means
 char plot_name[VLONG];		// name of the plot file, no extension (added by simplot)
 char pulprog[SMALL];    	// pulse program, like "apt"
 char real[LONG];      		// filename for real data part
-char sample[VLONG];
+char solvent[VLONG];
 char status[LONG];    		// filename for status data
 char win[LONG];       		// filename for window data
 char text[LONG];        	// for plaxes; is like: ser533 in CDCl3
@@ -72,7 +72,6 @@ char xname[LONG];       	// name of the x-axis unit
 char yname[MEDIUM]="";  	// name of the y-axis unit
 char lbl[80]="";        	// label taken from non-option parameters
 char comment[80];       	// comment taken from connection table
-char solvent[30]="CDCl_3_";   	// solvent for chemical shift data
 float *iorg=0;          	// original imaginary data; used for phasing
 float *rorg;            	// original real data; saved for phasing and to restore y
 float *x;               	// shifts of the datapoints
@@ -214,26 +213,24 @@ int main(int argc, char **argv) {
    char basename[MEDIUM],winname[MEDIUM]="win",keyword[8];
    extern double P_pola[], P_polb[], P_polc[];
 
-   int nextint(int minval) { // kan ik hier eigenlijk niet nextfloat voor gebruiken?
+   int nextint(int minval,int maxval) { // kan ik hier eigenlijk niet nextfloat voor gebruiken?
       int i;
       i=atoi(argv[++argptr]);
       argc--;
-      if (i < minval) {
-         fprintf(stderr,"Illegal %s option (must be an integer > %d but is %s)\n",optstr,minval,argv[argptr]);
-         exit(1);
-      }
-      return(i);
+      if (between(i,minval,maxval)) return(i);
+      fprintf(stderr,"Illegal %s option (must be an integer between %d and %d, but is %s)\n",
+                      optstr,minval,maxval,argv[argptr]);
+      exit(1);
    }
 
-   float nextfloat(float minval) {
+   float nextfloat(float minval,float maxval) {
       float f;
       f=atof(argv[++argptr]);
       argc--;
-      if (f < minval) {
-         fprintf(stderr,"Illegal %s option (must be a float > %f but is %s)\n",optstr,minval,argv[argptr]);
-         exit(1);
-      }
-      return(f);
+      if (between(f,minval,maxval)) return(f);
+      fprintf(stderr,"Illegal %s option (must be a float between %f and %f but is %s)\n",
+                     optstr,minval,maxval,argv[argptr]);
+      exit(1);
    }
 
    if (argc==1)
@@ -253,35 +250,35 @@ int main(int argc, char **argv) {
                differentiate=TRUE;
                break;
             case 'e':
-               xcom_min=nextfloat(0);
-               xcom_max=nextfloat(0);
+               xcom_min=nextfloat(-1000,1000);
+               xcom_max=nextfloat(-1000,1000);
                break;
             case 'E':
-               xcom_min=nextfloat(0);
-               ycom_min=nextfloat(-HUGE);
-               xcom_max=nextfloat(0);
-               ycom_max=nextfloat(0);
+               xcom_min=nextfloat(-1000,1000);
+               ycom_min=nextfloat(-HUGE,HUGE);
+               xcom_max=nextfloat(-1000,1000);
+               ycom_max=nextfloat(-HUGE,HUGE);
                break;
             case 'f':
-               sm_range=nextint(6);
+               sm_range=nextint(6,1000);
                break;
             case 'h':
                hatch=TRUE;
                break;
             case 'H':
-               hcount=nextint(0);
+               hcount=nextint(0,1e6);
                break;
             case 'i':
                interactive=FALSE;
                break;
             case 'n':
-               noise_factor=nextfloat(0);
+               noise_factor=nextfloat(1e-4,1e4);
                break;
             case 'p':
                portrait=TRUE;
                break;
             case 'r':
-               disfac=nextfloat(0.001);
+               disfac=nextfloat(1e-4,1e4);
                break;
             case 's':
                read_status=FALSE;
@@ -291,7 +288,7 @@ int main(int argc, char **argv) {
                argc--;
                break;
             case 'l':
-               peak_level=nextfloat(-HUGE);
+               peak_level=nextfloat(-HUGE,HUGE);
                break;
             case 'v':
                verbose=!verbose;
@@ -354,15 +351,15 @@ int main(int argc, char **argv) {
                   fprintf(stderr,"can't handle more than 10 multipliers\n");
                   exit(1);
                }
-               multpos[nmult]=nextfloat(0)*1000;
-               mult[nmult]=nextint(0);
+               multpos[nmult]=nextfloat(1e-6,1e6)*1000;
+               mult[nmult]=nextint(0,10000);
                nmult++;
                break;
             case 'x':
-               xl=nextfloat(10);
+               xl=nextfloat(10,1000);
                break;
             case 'y':
-               yset=nextint(10);
+               yset=nextint(10,1000);
                break;
             default:
                usage(argv[0]);
@@ -498,7 +495,7 @@ int main(int argc, char **argv) {
          prec=1;
    }
 
-   sprintf(text,"%s %s",filename,sample);
+   sprintf(text,"%s %s",filename,solvent);
 
    if (!(in=fopen(real,spectype==MS || spectype==MPS ? "rt" : "rb"))) {
       fprintf(stderr,"File %s not found\n",real);
