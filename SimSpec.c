@@ -247,6 +247,9 @@ int main(int argc, char **argv) {
             case 'c':
                colorprinter=TRUE;
                break;
+            case 'C':
+               char_size = nextfloat(1,10);
+               break;
             case 'd':
                differentiate=TRUE;
                break;
@@ -730,6 +733,8 @@ int main(int argc, char **argv) {
                fscanf(in,"%d",&plot_both);
             } else if (!strcmp("chop",keyword)) {                             // chop
                fscanf(in,"%d",&bw);
+            } else if (!strcmp("smrange",keyword)) {                          // smoothing range
+               fscanf(in,"%d",&sm_range);
             } else if (!strcmp("pstruct",keyword)) {                          // pstruct
                fscanf(in,"%g",&shift_stru);
             } else if (!strcmp("regiond",keyword)) {                          // regiond
@@ -803,6 +808,7 @@ int main(int argc, char **argv) {
    correct_base();
    if (bezier)
       bezier_correct(-1);
+   if (sm_range) plsmooth(y,np,sm_range);
    if (spectype!=MS)
       find_peaks(); // in MS every non-zero is a peak
    if (nreg) {
