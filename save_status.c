@@ -19,6 +19,7 @@ void save_status(void)	// save regions/expansion/#H's/noise_factor/disfac/baseli
    extern	int	alty;
    extern	int	bezier;
    extern	int	bw;
+   extern	int	sm_range;
    extern      	int     unsaved;
    extern      	int     plot_both;
    extern 	int	nstruct,structure_nr[10];
@@ -45,6 +46,7 @@ void save_status(void)	// save regions/expansion/#H's/noise_factor/disfac/baseli
    fprintf(out,"regiond\t%g\n",disfac);
    fprintf(out,"pstruct\t%g\n",shift_stru);
    fprintf(out,"chop\t%d\n",bw);
+   fprintf(out,"smrange\t%d\n",sm_range);
    fprintf(out,"negpks\t%d\n",plot_both);
    fprintf(out,"area\t%g\n",hcount);
    fprintf(out,"flags\t%x\n",
