@@ -1,0 +1,2 @@
+void integrate(void);
+// $Id$
