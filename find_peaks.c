@@ -16,7 +16,7 @@ void find_peaks() {
    extern	int	verbose;
    extern	peak	pk[];
    extern 	xwindow xwin[];
-   float yold;
+   float yold,xlo,xhi,xx,d,diff;
    int i,j,itop;
    rescaled=TRUE;	// peak_mark will have to be called
 
@@ -73,11 +73,17 @@ try_doubled:
    if (nwin)
       for (j=0;j<npk;j++) {
          pk[j].iwin=0;
-         for (i=1;i<nwin;i++) {			// for each window (xwin[0] is the empty one)
-            if (pk[j].x>=xwin[i].xlo &&
-                  pk[j].x<=xwin[i].xhi) {	// peak in window?
-               pk[j].iwin=i;			// yes, save window nr
-               break;
+         diff = 1e20;
+         xx = pk[j].x;
+         for (i=1;i<nwin;i++) {		// for each window (xwin[0] is the empty one)
+            xlo = xwin[i].xlo;
+            xhi = xwin[i].xhi;
+            if (xx>=xlo && xx<=xhi) {	// peak in window?
+               d = fabs((xlo+xhi)/2-xx); // distance to the middle of the window
+               if (d<diff) {		// if smaller than previous diff
+                  pk[j].iwin=i;		// yes, save window nr
+                  diff = d;
+               }
             }
          }
       }
