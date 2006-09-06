@@ -17,6 +17,7 @@ void save_status(void)	// save regions/expansion/#H's/noise_factor/disfac/baseli
    extern	int	nmark;
    extern	float	disfac;
    extern	int	alty;
+   extern	int	area_dec;
    extern	int	bezier;
    extern	int	bw;
    extern	int	sm_range;
@@ -44,6 +45,7 @@ void save_status(void)	// save regions/expansion/#H's/noise_factor/disfac/baseli
    fprintf(out,"expand\t%g\t%g\t%g\t%g\n",xmin_sav,ymin_sav,xmax_sav,ymax_sav);
    fprintf(out,"peakd\t%g\n",noise_factor);
    fprintf(out,"regiond\t%g\n",disfac);
+   fprintf(out,"areadec\t%d\n",area_dec);
    fprintf(out,"pstruct\t%g\n",shift_stru);
    fprintf(out,"chop\t%d\n",bw);
    fprintf(out,"smrange\t%d\n",sm_range);

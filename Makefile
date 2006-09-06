@@ -7,6 +7,7 @@ DBXFLAGS	= -g
 CFLAGS  	= -g -Wall $(DBXFLAGS) -Dlinux $(INCLUDE)
 CPPFLAGS   	= -g -Dlinux -Wall $(DBXFLAGS) $(INCLUDE)
 LDFLAGS		= $(LIBDIR) $(LIBS)
+BIN             = $(HOME)/bin/chemie/$(PROG)
 
 include Objects
 
@@ -18,7 +19,7 @@ lib$(PROG).a: $(OBJ)
 jcamp:		jcamp.o; 	$(CC) -o $@ jcamp.o $(LDFLAGS)
 t:		t.o; 		$(CC) -o $@ t.o $(LDFLAGS)
 clean:		;		rm -f *.o *~ *.bak core libSimSpec.a SimSpec
-install:	SimSpec;	strip $(PROG); mv -f $(PROG) $(HOME)/bin/$(PROG)
+install:	SimSpec;	strip $(PROG); mv -f $(PROG) $(BIN)
 depend:
 	makedepend -m $(INCLUDE)  *.c 2>&1 #| grep -v simplot.h
 # DO NOT DELETE

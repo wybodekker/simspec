@@ -2,6 +2,7 @@
 void list() {
    extern	char	*filename;
    extern	char	xname[];
+   extern	char	title[];
    extern	char	altname[];
    extern	char	listing[];
    extern	float	farea;
@@ -34,11 +35,13 @@ void list() {
       return;
    }
    fprintf(out,
+           "title              %s\n"
            "filename           %s\n"
            "peak threshold     %g\n"
            "peak sensitivity   %g\n"
            "region sensitivity %g\n"
            "total area         %g\n\n",
+           title,
            filename,
            peak_level,
            noise_factor,
@@ -60,8 +63,8 @@ void list() {
    fprintf(out,"\n");
 
    if (nreg)
-      fprintf(out,"   nr    from      to      area ");
-      fprintf(out,"   nr point#    size  %6s %7s    delta",xname,altname);
+      fprintf(out," nr    from      to      area ");
+      fprintf(out,"  nr point#    size  %6s    %7s    delta",xname,altname);
    if (nwin>1)
       fprintf(out,"  | nr id           description");
    fprintf(out,"\n");
@@ -84,7 +87,7 @@ void list() {
                (pk[j].y*pk[j].sign>0)==(peak_direction>0)	// dont list valleys
             ) {
             fprintf(out,"%*d %6d %7.0f %8.*f %10.*f %8.*f ",
-                    nreg && k++ ? 33 : 4, j+1,
+                    nreg && k++ ? 34 : 4, j+1,
                     pk[j].i,
                     pk[j].y*1e6/ymax_phy,
                     prec,pk[j].x,

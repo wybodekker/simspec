@@ -120,7 +120,7 @@ float ymin_sav,ymax_sav,xmin_sav,xmax_sav; 	// saved limits: replace physical li
 int *iy;                	// just for reading integer data
 int alt=FALSE;          	// true: mark peaks with alternate units
 int alty=FALSE;         	// true: use alternate y-units
-int area_dec=3;         	// ireg_right of significant digits for printing area's
+int area_dec=1;         	// ireg_right of significant digits for printing area's
 int area_full=TRUE;     	// areas calcd to the baseline
 int back=0;             	// background podition for gc-ms
 int bezier=FALSE;       	// true if bezier-corrected
@@ -254,13 +254,13 @@ int main(int argc, char **argv) {
                differentiate=TRUE;
                break;
             case 'e':
-               xcom_min=nextfloat(-1000,1000);
-               xcom_max=nextfloat(-1000,1000);
+               xcom_min=nextfloat(-HUGE,HUGE);
+               xcom_max=nextfloat(-HUGE,HUGE);
                break;
             case 'E':
-               xcom_min=nextfloat(-1000,1000);
+               xcom_min=nextfloat(-HUGE,HUGE);
                ycom_min=nextfloat(-HUGE,HUGE);
-               xcom_max=nextfloat(-1000,1000);
+               xcom_max=nextfloat(-HUGE,HUGE);
                ycom_max=nextfloat(-HUGE,HUGE);
                break;
             case 'f':
@@ -677,7 +677,11 @@ int main(int argc, char **argv) {
    xwin[0]=empwin;
    if ((in = fopen(win,"rt")) != NULL) {
       while (fscanf(in,"%99[^\t]%f\t%f\t"FVLONG"%*c",
-                    xwin[nwin].id,&xwin[nwin].xlo,&xwin[nwin].xhi,xwin[nwin].ident)!=EOF) {
+                    xwin[nwin].id,
+		    &xwin[nwin].xlo,
+		    &xwin[nwin].xhi,
+		    xwin[nwin].ident
+	 )!=EOF) {
          while ((p=strstr(xwin[nwin].id,"\\n"))) {
             strcpy(p,p+1);
             *p='\n';
@@ -739,6 +743,8 @@ int main(int argc, char **argv) {
                fscanf(in,"%g",&shift_stru);
             } else if (!strcmp("regiond",keyword)) {                          // regiond
                fscanf(in,"%g",&disfac);
+	    } else if (!strcmp("areadec",keyword)) {			      // area decimals
+		fscanf(in,"%d",&area_dec);
             } else if (!strcmp("area",keyword)) {                             // area
                fscanf(in,hcount==0 ? "%g" : "%*g",&hcount);
             } else if (!strcmp("pline",keyword)) {                            // pline

@@ -107,8 +107,10 @@ void draw_part(float xmin,float xmax,float xlen,float offset) {
          pld(xhi,reg[i].yhi);
          plu(xcen,ymin_ax);
 
-         plformat(0,1,"%.*g",
-                  area_dec,area_full?reg[i].area*farea:reg[i].acor*farea);
+         plformat(0,1,"%.*f",
+                   area_dec,
+		   area_full?reg[i].area*farea:reg[i].acor*farea
+	 );
 
          // corrected areas are calculated relative to the total area;
          // thus after setting the display to show corrected areas the
