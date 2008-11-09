@@ -1,6 +1,6 @@
 # $Id$
 PROG		= SimSpec
-LIBDIR		= -L. -L/usr/local/lib -L/usr/X11R6/lib -L/usr/lib -L/usr/openwin/lib
+LIBDIR		= -L. -L/local/lib -L/usr/X11R6/lib -L/usr/lib -L/usr/openwin/lib
 LIBS            = -l$(PROG) -lsimplot -lxview -lolgx -lX11 -lm
 INCLUDE		= -I$(HOME)/include -I/usr/openwin/include -I/local/include 
 DBXFLAGS	= -g
