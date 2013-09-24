@@ -8,7 +8,7 @@ void plevent(float xpointer,float ypointer,int key) {
    extern        float  hcount;
    extern        float  shift_stru;
    extern        float  noise;
-   extern        float  round;
+   extern        float  roundexp;
    extern        float  start;
    extern        float  xmax_cur;
    extern        float  xmin_cur;
@@ -202,8 +202,8 @@ void plevent(float xpointer,float ypointer,int key) {
          find_regions();
          ZDR
       case 'r':			// set expansion rounding position
-         round=xmin_cur<xmax_cur?number:-number;	// round expansions to number units
-         plmess("Rounding to %g xunits",fabs(round));
+         roundexp=xmin_cur<xmax_cur?number:-number;	// round expansions to number units
+         plmess("Rounding to %g xunits",fabs(roundexp));
          ZR
       case 'S':		// save regions/expansion/#H's/noise_factor/disfac/baseline
          save_status();

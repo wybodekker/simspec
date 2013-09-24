@@ -11,7 +11,7 @@ void ev_expanding(float xpointer, float ypointer, int key) {
    extern float xmin_sav;
    extern float ymax_sav;
    extern float ymin_sav;
-   extern float	round;
+   extern float	roundexp;
    extern	int	colordraw;
 
    switch(key) {
@@ -27,8 +27,8 @@ void ev_expanding(float xpointer, float ypointer, int key) {
          if (xtoi(xmax_cur)-xtoi(xmin_cur)<1) {
             expand(xmin_sav,ymin_sav,xmax_sav,ymax_sav);
          } else
-            expand(round!=0 ? ROUND(xmin_cur/round)*round-round*.001 : xmin_cur,ymin_cur,
-                   round!=0 ? ROUND(xmax_cur/round)*round+round*.001 : xmax_cur,ymax_cur);
+            expand(roundexp!=0 ? ROUND(xmin_cur/roundexp)*roundexp-roundexp*.001 : xmin_cur,ymin_cur,
+                   roundexp!=0 ? ROUND(xmax_cur/roundexp)*roundexp+roundexp*.001 : xmax_cur,ymax_cur);
          mode=NONE;
          expanded=TRUE;
          plset(PLOTMODE,GXcopy);

@@ -101,7 +101,7 @@ float phase[2]={0,0};   	// zeroth and first order phases
 float rate;             	// heating rate TGA/DSC
 float mass=0;           	// sample mass TGA/DSC
 float reprate;          	// seconds per datapoint
-float round=0;          	// no expansion rounding
+float roundexp=0;          	// no expansion rounding
 float sf;               	// spectrometer frequency
 float start;            	// remembers start of marking for freq meas
 float xl=0,yl;            	// lengths of the axes in mm
